@@ -190,3 +190,48 @@ document.addEventListener("visibilitychange", () => {
   else prepareTyping();
 });
 prepareTyping();
+
+const bioConsole = document.querySelector(".bio-console");
+
+if ("IntersectionObserver" in window && !reduceMotion.matches && bioConsole) {
+  const fullBio = bioConsole.querySelector(".bio-full");
+  const bioOutput = bioConsole.querySelector(".bio-output");
+  const skipBio = bioConsole.querySelector(".bio-skip");
+  const bioText = fullBio.textContent.replace(/\r\n/g, "\n");
+  let typedCount = 0;
+  let bioTimer;
+
+  function finishBio() {
+    if (!bioConsole.dataset.state) return;
+    clearTimeout(bioTimer);
+    bioObserver.disconnect();
+    delete bioConsole.dataset.state;
+    bioOutput.hidden = true;
+    if (document.activeElement === skipBio) fullBio.focus({ preventScroll: true });
+    skipBio.hidden = true;
+  }
+
+  function typeBio() {
+    typedCount += 1;
+    bioOutput.textContent = bioText.slice(0, typedCount);
+    if (typedCount === bioText.length) finishBio();
+    else bioTimer = setTimeout(typeBio, bioText[typedCount - 1] === "\n" ? 100 : 17);
+  }
+
+  const bioObserver = new IntersectionObserver((entries) => {
+    if (!entries[0].isIntersecting) return;
+    bioObserver.disconnect();
+    bioConsole.dataset.state = "typing";
+    bioOutput.hidden = false;
+    skipBio.hidden = false;
+    bioTimer = setTimeout(typeBio, 180);
+  }, { threshold: .23 });
+
+  bioConsole.dataset.state = "waiting";
+  skipBio.addEventListener("click", finishBio);
+  fullBio.addEventListener("focusin", finishBio);
+  reduceMotion.addEventListener("change", (event) => {
+    if (event.matches) finishBio();
+  });
+  bioObserver.observe(bioConsole);
+}

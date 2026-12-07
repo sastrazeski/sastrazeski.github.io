@@ -129,13 +129,20 @@
 
     <section id="biodata" class="section wrap" aria-labelledby="judul-biodata">
       <h2 id="judul-biodata" data-slide>Biodata</h2>
-      <dl class="bio-panel" data-slide="1">
-        <div><dt>Nama</dt><dd>Sastrawan</dd></div>
-        <div><dt>Usia</dt><dd>20 tahun</dd></div>
-        <div><dt>Pendidikan</dt><dd>Informatika, Universitas Mikroskil · Semester 5</dd></div>
-        <div><dt>Lokasi</dt><dd>Medan · Menerima proyek remote</dd></div>
-        <div><dt>Pekerjaan</dt><dd><a class="text-link" href="https://www.instagram.com/rnbcreativeagency/">SPV @rnbcreativeagency</a></dd></div>
-      </dl>
+      <div class="bio-console">
+        <div class="bio-console-bar">
+          <span class="bio-console-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+          <button class="bio-skip" type="button" hidden>Tampilkan semua</button>
+        </div>
+        <div class="bio-console-body">
+          <pre class="bio-full" tabindex="-1"><span>Nama</span> = Sastrawan
+<span>Usia</span> = 20 tahun
+<span>Pendidikan</span> = Informatika, Universitas Mikroskil · Semester 5
+<span>Lokasi</span> = Medan · Menerima proyek remote
+<span>Pekerjaan</span> = <a href="https://www.instagram.com/rnbcreativeagency/">SPV @rnbcreativeagency</a></pre>
+          <pre class="bio-output" aria-hidden="true" hidden></pre>
+        </div>
+      </div>
     </section>
     <section id="layanan" class="section wrap service-section" aria-labelledby="judul-layanan">
       <h2 id="judul-layanan" data-slide>Layanan</h2>
@@ -156,13 +163,23 @@
     <section id="kontak" class="section wrap contact" aria-labelledby="judul-kontak">
       <div class="contact-info">
         <h2 id="judul-kontak" data-slide>Punya proyek?</h2>
-        <div class="contact-links" data-slide="1">
-          <a class="primary-action" href="https://wa.me/6285270964956"><img class="brand-icon" src="icons/whatsapp.svg" width="18" height="18" alt="">WhatsApp</a>
-          <a class="sector-action" href="https://ig.me/m/sstraa06"><img class="brand-icon" src="icons/instagram.svg" width="18" height="18" alt="">DM Instagram</a>
-        </div>
-        <div class="social-links" data-slide="2" role="group" aria-label="Profil media sosial Sastra">
-          <a class="text-link" href="https://www.instagram.com/sstraa06/"><img class="brand-icon" src="icons/instagram.svg" width="18" height="18" alt="">Instagram @sstraa06</a>
-          <a class="text-link" href="https://www.tiktok.com/@sastrajourney"><img class="brand-icon" src="icons/tiktok.svg" width="18" height="18" alt="">TikTok @sastrajourney</a>
+        <div class="contact-options" role="group" aria-label="Kontak dan profil media sosial">
+          <a class="contact-tile" href="https://wa.me/6285270964956" data-slide="1">
+            <img class="brand-icon" src="icons/whatsapp.svg" width="18" height="18" alt="">
+            <span><strong>WhatsApp</strong><small>085270964956</small></span>
+          </a>
+          <a class="contact-tile" href="https://ig.me/m/sstraa06" data-slide="2">
+            <img class="brand-icon" src="icons/instagram.svg" width="18" height="18" alt="">
+            <span><strong>DM Instagram</strong><small>@sstraa06</small></span>
+          </a>
+          <a class="contact-tile" href="https://www.instagram.com/sstraa06/" data-slide="3">
+            <img class="brand-icon" src="icons/instagram.svg" width="18" height="18" alt="">
+            <span><strong>Instagram</strong><small>@sstraa06</small></span>
+          </a>
+          <a class="contact-tile" href="https://www.tiktok.com/@sastrajourney" data-slide="4">
+            <img class="brand-icon" src="icons/tiktok.svg" width="18" height="18" alt="">
+            <span><strong>TikTok</strong><small>@sastrajourney</small></span>
+          </a>
         </div>
       </div>
     </section>
