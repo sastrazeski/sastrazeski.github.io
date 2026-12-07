@@ -115,6 +115,31 @@ h1 span { display: block; margin-top: .1em; color: #d6ccff; }
 }
 .section { scroll-margin-top: 5.35rem; padding-block: 1.2rem clamp(2.7rem, 6vw, 5.3rem); }
 .section + .section { border-top: 1px solid var(--line); }
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin: 1.2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.skill-list li {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  padding: .55rem .95rem .55rem .55rem;
+  border: 1px solid var(--line);
+  border-radius: var(--control-radius);
+  background: color-mix(in srgb, var(--accent) 8%, var(--background));
+  font-weight: 650;
+}
+.skill-list img {
+  display: block;
+  padding: .38rem;
+  border-radius: .55rem;
+  background: #fff;
+  object-fit: contain;
+}
 h2 { font-size: clamp(1.5rem, 3vw, 2.65rem); font-weight: 635; line-height: 1.1; letter-spacing: -.055em; }
 h3 { font-size: clamp(1.14rem, 2.1vw, 1.7rem); line-height: 1.15; letter-spacing: -.035em; }
 .project-links {
