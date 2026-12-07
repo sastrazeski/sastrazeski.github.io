@@ -70,7 +70,20 @@ h1 {
   letter-spacing: -.065em;
 }
 h1 span { display: block; margin-top: .1em; color: #d6ccff; }
-.hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: .65rem; margin-top: clamp(1.35rem, 4vw, 2.25rem); }
+.hero-actions {
+  --hero-control-size: 2.9rem;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: .65rem;
+  margin-top: clamp(1.35rem, 4vw, 2.25rem);
+}
+.hero-actions .sector-action { min-block-size: var(--hero-control-size); }
+@media (max-width: 23rem) {
+  .hero-actions { gap: .5rem; }
+  .hero-actions .sector-action { gap: .4rem; padding-inline: .65rem; font-size: .9rem; }
+}
 .primary-action, .sector-action {
   display: inline-flex;
   align-items: center;
@@ -346,14 +359,19 @@ main {
   display: inline-grid;
   place-items: center;
   flex: none;
-  width: 2.5rem;
-  height: 2.5rem;
   padding: 0;
   border: 1px solid var(--line);
   border-radius: .6rem;
   background: #1c192a;
   color: var(--accent);
   cursor: pointer;
+}
+.theme-control { width: 2.5rem; height: 2.5rem; }
+.type-control {
+  inline-size: var(--hero-control-size);
+  min-block-size: var(--hero-control-size);
+  border-color: #45405a;
+  background: #201e31;
 }
 .theme-control:hover, .type-control:hover { border-color: var(--accent); }
 .theme-control:focus-visible, .type-control:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
@@ -390,7 +408,7 @@ h1 .typed-word {
   --console-gloss: #c8b5ff26;
   --console-border: #51486e;
   --console-bar: #ffffff08;
-  max-width: 57rem;
+  inline-size: 100%;
   margin: 1.2rem 0 0;
   overflow: hidden;
   border: 1px solid var(--console-border);
@@ -404,8 +422,8 @@ h1 .typed-word {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 3.35rem;
-  padding: .55rem clamp(.85rem, 2.8vw, 1.65rem);
+  min-block-size: clamp(3rem, 5vw, 3.35rem);
+  padding: .48rem clamp(.8rem, 2.8vw, 1.65rem);
   border-bottom: 1px solid var(--line);
   background: var(--console-bar);
 }
@@ -415,14 +433,15 @@ h1 .typed-word {
 .bio-console-lights i:nth-child(3) { opacity: .29; }
 .bio-console-body {
   display: grid;
-  padding: clamp(.95rem, 3.7vw, 2.2rem) clamp(.85rem, 2.8vw, 1.65rem);
+  grid-template-columns: minmax(0, 1fr);
+  padding: clamp(.9rem, 3.2vw, 2rem) clamp(.8rem, 2.8vw, 1.65rem);
 }
 .bio-console pre {
   grid-area: 1 / 1;
   min-width: 0;
   margin: 0;
   color: var(--text);
-  font: clamp(.8rem, 1.75vw, 1rem)/1.85 "Cascadia Mono", Consolas, monospace;
+  font: clamp(.8rem, .72rem + .36vw, 1rem)/1.7 "Cascadia Mono", Consolas, monospace;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
