@@ -126,7 +126,7 @@ h3 { font-size: clamp(1.14rem, 2.1vw, 1.7rem); line-height: 1.15; letter-spacing
 .project-type { font-size: .83rem; color: var(--muted); margin-bottom: .38rem; }
 .project-role, .services p { margin-top: .38rem; color: var(--muted); }
 .project-preview { display: block; width: 100%; border: 0; border-radius: .55rem; }
-.instagram-preview { max-width: 33.75rem; height: 30rem; background: white; }
+.instagram-preview { max-width: 21rem; aspect-ratio: 9 / 17; background: white; }
 .tiktok-preview { max-width: 21rem; aspect-ratio: 9 / 16; background: #070609; }
 .split-section { display: grid; grid-template-columns: minmax(8rem, 1fr) 2fr; gap: 1rem 2rem; align-items: baseline; }
 .services article + article { border-top: 1px solid var(--line); padding-top: 1rem; margin-top: 1rem; }
