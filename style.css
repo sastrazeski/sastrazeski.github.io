@@ -269,18 +269,35 @@ main {
     linear-gradient(90deg, #09090f00 38%, #09090f18 66%, #09090f36 100%),
     linear-gradient(0deg, var(--background) 0%, #09090f48 23%, transparent 47%, transparent 87%, #09090f75);
 }
-.brand-icon {
+.brand-icon, .ui-icon {
   display: inline-block;
   flex: none;
   width: 1.07rem;
   height: 1.07rem;
-  background-color: currentColor;
+  background-color: var(--accent);
   mask: var(--brand) center / contain no-repeat;
 }
 .brand-whatsapp { --brand: url("icons/whatsapp.svg"); }
 .brand-instagram { --brand: url("icons/instagram.svg"); }
 .brand-tiktok { --brand: url("icons/tiktok.svg"); }
 .social-links .text-link { align-items: center; }
+.primary-action .brand-icon { background-color: #4a3375; }
+.icon-projects { --brand: url("icons/briefcase-business.svg"); }
+.icon-contact { --brand: url("icons/message-circle.svg"); }
+.icon-content { --brand: url("icons/clapperboard.svg"); }
+.icon-code { --brand: url("icons/code-xml.svg"); }
+.site-head nav a, .header-contact, .portfolio-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: .38rem;
+}
+.site-head .ui-icon { width: .92rem; height: .92rem; }
+.project-card .text-link { align-items: center; }
+@media (max-width: 22rem) {
+  .site-head nav { gap: .4rem; flex-wrap: nowrap; }
+  .site-head nav .ui-icon { display: none; }
+  .header-contact { gap: .25rem; }
+}
 .contact { grid-template-columns: 1fr; }
 .portfolio-tabs {
   display: flex;
