@@ -16,18 +16,19 @@
         <a href="#karya">Karya</a>
         <a href="#layanan">Layanan</a>
       </nav>
-      <a class="header-contact" href="#kontak">Hubungi aku <span aria-hidden="true">↗</span></a>
+      <a class="header-contact" href="#kontak">Hubungi aku</a>
     </div>
   </header>
 
   <main>
     <section class="hero" aria-labelledby="judul">
+      <div class="hero-portrait" aria-hidden="true"></div>
       <div class="hero-content wrap">
         <div class="hero-offer">
           <h1 id="judul">Aku bikin konten,<span>web, dan aplikasi.</span></h1>
           <div class="hero-actions">
-            <a class="sector-action" href="#karya">Konten <span aria-hidden="true">↓</span></a>
-            <a class="sector-action" href="#digital">Web &amp; mobile <span aria-hidden="true">↘</span></a>
+            <a class="sector-action" href="#karya">Konten</a>
+            <a class="sector-action" href="#digital">Web &amp; mobile</a>
           </div>
         </div>
         <div class="hero-profile">
@@ -39,59 +40,70 @@
     </section>
 
     <section id="karya" class="section wrap" aria-labelledby="judul-karya">
-      <h2 id="judul-karya" data-slide>Karya konten</h2>
-      <div class="project-links">
-        <article class="project project-card reel-project" data-slide>
-          <div class="project-heading">
-            <p class="project-type">Editing video · Instagram Reels</p>
-            <h3>dr. Adrian Khu</h3>
-            <p class="project-role">Video editor untuk empat Reel pilihan.</p>
-            <ol class="reel-list">
-              <li><a class="text-link" href="https://www.instagram.com/dr.adrian_khu/reel/DgkXV3KpKtt/">Pelayanan pasien di RS Methodist <span aria-hidden="true">↗</span></a></li>
-              <li><a class="text-link" href="https://www.instagram.com/dr.adrian_khu/reel/Dge6waZyZ80/">Pemulihan tanpa operasi <span aria-hidden="true">↗</span></a></li>
-              <li><a class="text-link" href="https://www.instagram.com/dr.adrian_khu/reel/DgXm7l5Is1k/">Turnamen tenis meja <span aria-hidden="true">↗</span></a></li>
-              <li><a class="text-link" href="https://www.instagram.com/dr.adrian_khu/reel/DgVotIcSEL0/">Reel 30 November 2026 <span aria-hidden="true">↗</span></a></li>
-            </ol>
-            <a class="text-link" href="https://www.instagram.com/dr.adrian_khu/">Lihat profil dr. Adrian <span aria-hidden="true">↗</span></a>
-          </div>
-          <details class="work-preview reel-viewer" name="work-preview">
-            <summary>Preview 4 Reel</summary>
-            <label class="reel-picker" hidden>
-              Pilih Reel untuk dipreview
-              <select id="adrian-reel-choice" aria-controls="adrian-reel-preview">
-                <option value="https://www.instagram.com/reel/DgkXV3KpKtt/embed/">Pelayanan pasien di RS Methodist</option>
-                <option value="https://www.instagram.com/reel/Dge6waZyZ80/embed/">Pemulihan tanpa operasi</option>
-                <option value="https://www.instagram.com/reel/DgXm7l5Is1k/embed/">Turnamen tenis meja</option>
-                <option value="https://www.instagram.com/reel/DgVotIcSEL0/embed/">Reel 30 November 2026</option>
-              </select>
-            </label>
-            <iframe id="adrian-reel-preview" class="project-preview instagram-preview" title="Preview Reel dr. Adrian Khu: Pelayanan pasien di RS Methodist" src="https://www.instagram.com/reel/DgkXV3KpKtt/embed/" loading="lazy"></iframe>
-          </details>
-        </article>
-        <article class="project project-card" data-slide>
-          <div class="project-heading">
-            <p class="project-type">Pengelolaan media sosial</p>
-            <h3>Champion Community Medan</h3>
-            <p class="project-role">Konsep video, shooting, editing, dan pengelolaan akun.</p>
-            <a class="text-link" href="https://www.instagram.com/championcommunity.mdn/">Lihat Instagram <span aria-hidden="true">↗</span></a>
-          </div>
-          <details class="work-preview" name="work-preview">
-            <summary>Preview Reel</summary>
-            <iframe class="project-preview instagram-preview" title="Preview Reel asli Champion Community Medan di Instagram" src="https://www.instagram.com/reel/Dgl1wkKBmDp/embed/" loading="lazy"></iframe>
-          </details>
-        </article>
-        <article class="project project-card" data-slide>
-          <div class="project-heading">
-            <p class="project-type">Video produk</p>
-            <h3>Anti Rempong Houseware</h3>
-            <p class="project-role">Konsep video, shooting, dan editing.</p>
-            <a class="text-link" href="https://www.tiktok.com/@antirempong.houseware/video/7489488477625666834">Tonton di TikTok <span aria-hidden="true">↗</span></a>
-          </div>
-          <details class="work-preview" name="work-preview">
-            <summary>Preview TikTok</summary>
-            <iframe class="project-preview tiktok-preview" title="Putar video asli Anti Rempong Houseware dari TikTok" src="https://www.tiktok.com/player/v1/7489488477625666834?autoplay=0&amp;rel=0" loading="lazy" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
-          </details>
-        </article>
+      <h2 id="judul-karya" data-slide>Portofolio</h2>
+      <div class="portfolio-tabs" role="tablist" aria-label="Kategori portofolio" hidden>
+        <button id="tab-konten" role="tab" type="button" aria-controls="karya-konten" aria-selected="true">Konten</button>
+        <button id="tab-digital" role="tab" type="button" aria-controls="digital" aria-selected="false" tabindex="-1">Web &amp; mobile</button>
+      </div>
+      <div id="karya-konten" class="portfolio-panel" role="tabpanel" aria-labelledby="tab-konten" tabindex="0">
+        <div class="project-links">
+          <article class="project project-card reel-project" data-slide>
+            <div class="project-heading">
+              <p class="project-type">Editing video · Instagram Reels</p>
+              <h3>dr. Adrian Khu</h3>
+              <p class="project-role">Video editor untuk empat Reel pilihan.</p>
+              <ol class="reel-list">
+                <li><a class="text-link" href="https://www.instagram.com/dr.adrian_khu/reel/DgkXV3KpKtt/">Pelayanan pasien di RS Methodist</a></li>
+                <li><a class="text-link" href="https://www.instagram.com/dr.adrian_khu/reel/Dge6waZyZ80/">Pemulihan tanpa operasi</a></li>
+                <li><a class="text-link" href="https://www.instagram.com/dr.adrian_khu/reel/DgXm7l5Is1k/">Turnamen tenis meja</a></li>
+                <li><a class="text-link" href="https://www.instagram.com/dr.adrian_khu/reel/DgVotIcSEL0/">Reel 30 November 2026</a></li>
+              </ol>
+              <a class="text-link" href="https://www.instagram.com/dr.adrian_khu/">Lihat profil dr. Adrian</a>
+            </div>
+            <details class="work-preview reel-viewer" name="work-preview">
+              <summary>Preview 4 Reel</summary>
+              <label class="reel-picker" hidden>
+                Pilih Reel untuk dipreview
+                <select id="adrian-reel-choice" aria-controls="adrian-reel-preview">
+                  <option value="https://www.instagram.com/reel/DgkXV3KpKtt/embed/">Pelayanan pasien di RS Methodist</option>
+                  <option value="https://www.instagram.com/reel/Dge6waZyZ80/embed/">Pemulihan tanpa operasi</option>
+                  <option value="https://www.instagram.com/reel/DgXm7l5Is1k/embed/">Turnamen tenis meja</option>
+                  <option value="https://www.instagram.com/reel/DgVotIcSEL0/embed/">Reel 30 November 2026</option>
+                </select>
+              </label>
+              <iframe id="adrian-reel-preview" class="project-preview instagram-preview" title="Preview Reel dr. Adrian Khu: Pelayanan pasien di RS Methodist" src="https://www.instagram.com/reel/DgkXV3KpKtt/embed/" loading="lazy"></iframe>
+            </details>
+          </article>
+          <article class="project project-card" data-slide>
+            <div class="project-heading">
+              <p class="project-type">Pengelolaan media sosial</p>
+              <h3>Champion Community Medan</h3>
+              <p class="project-role">Konsep video, shooting, editing, dan pengelolaan akun.</p>
+              <a class="text-link" href="https://www.instagram.com/championcommunity.mdn/">Lihat Instagram</a>
+            </div>
+            <details class="work-preview" name="work-preview">
+              <summary>Preview Reel</summary>
+              <iframe class="project-preview instagram-preview" title="Preview Reel asli Champion Community Medan di Instagram" src="https://www.instagram.com/reel/Dgl1wkKBmDp/embed/" loading="lazy"></iframe>
+            </details>
+          </article>
+          <article class="project project-card" data-slide>
+            <div class="project-heading">
+              <p class="project-type">Video produk</p>
+              <h3>Anti Rempong Houseware</h3>
+              <p class="project-role">Konsep video, shooting, dan editing.</p>
+              <a class="text-link" href="https://www.tiktok.com/@antirempong.houseware/video/7489488477625666834">Tonton di TikTok</a>
+            </div>
+            <details class="work-preview" name="work-preview">
+              <summary>Preview TikTok</summary>
+              <iframe class="project-preview tiktok-preview" title="Putar video asli Anti Rempong Houseware dari TikTok" src="https://www.tiktok.com/player/v1/7489488477625666834?autoplay=0&amp;rel=0" loading="lazy" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
+            </details>
+          </article>
+        </div>
+      </div>
+      <div id="digital" class="portfolio-panel portfolio-digital" role="tabpanel" aria-labelledby="tab-digital" tabindex="0">
+        <h3>Portofolio Sastrawan</h3>
+        <p>Website portofolio responsif dengan navigasi kategori dan preview karya dari postingan asli.</p>
+        <a class="text-link" href="https://github.com/sastrazeski/sastrazeski.github.io">Lihat kode di GitHub</a>
       </div>
     </section>
 
@@ -101,12 +113,12 @@
         <article class="service-panel" data-slide>
           <h3>Produksi konten &amp; media sosial</h3>
           <p>Konsep, shooting, fotografi, dan editing video. Aku juga bisa bantu rencanakan konten dan kelola akun bisnis.</p>
-          <a class="text-link" href="#karya">Lihat karya konten <span aria-hidden="true">↑</span></a>
+          <a class="text-link" href="#karya">Lihat karya konten</a>
         </article>
-        <article id="digital" class="service-panel" data-slide>
+        <article class="service-panel" data-slide>
           <h3>Web &amp; mobile</h3>
-          <p>Pengembangan website dan aplikasi mobile. Portofolio ini salah satu contoh website yang bisa kamu jelajahi.</p>
-          <a class="text-link" href="https://github.com/sastrazeski/sastrazeski.github.io">Repositori portofolio <span aria-hidden="true">↗</span></a>
+          <p>Pengembangan website dan aplikasi mobile. Lihat contoh website yang sudah aku buat.</p>
+          <a class="text-link" href="#digital">Lihat karya web</a>
         </article>
       </div>
     </section>
@@ -115,17 +127,14 @@
       <div class="contact-info">
         <h2 id="judul-kontak">Punya proyek?</h2>
         <div class="contact-links">
-          <a class="primary-action" href="https://wa.me/6285270964956">WhatsApp <span aria-hidden="true">↗</span></a>
-          <a class="sector-action" href="https://ig.me/m/sstraa06">DM Instagram <span aria-hidden="true">↗</span></a>
+          <a class="primary-action" href="https://wa.me/6285270964956"><span class="brand-icon brand-whatsapp" aria-hidden="true"></span>WhatsApp</a>
+          <a class="sector-action" href="https://ig.me/m/sstraa06"><span class="brand-icon brand-instagram" aria-hidden="true"></span>DM Instagram</a>
         </div>
         <div class="social-links" role="group" aria-label="Profil media sosial Sastra">
-          <a class="text-link" href="https://www.instagram.com/sstraa06/">Instagram @sstraa06 <span aria-hidden="true">↗</span></a>
-          <a class="text-link" href="https://www.tiktok.com/@sastrajourney">TikTok @sastrajourney <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="https://www.instagram.com/sstraa06/"><span class="brand-icon brand-instagram" aria-hidden="true"></span>Instagram @sstraa06</a>
+          <a class="text-link" href="https://www.tiktok.com/@sastrajourney"><span class="brand-icon brand-tiktok" aria-hidden="true"></span>TikTok @sastrajourney</a>
         </div>
       </div>
-      <figure class="contact-photo">
-        <img src="sastrawan-belakang-panggung.webp" width="1120" height="840" loading="lazy" decoding="async" alt="Sastrawan berkacamata di sisi kanan foto bersama dua teman di dekat panggung.">
-      </figure>
     </section>
   </main>
 

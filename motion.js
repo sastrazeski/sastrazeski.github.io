@@ -47,3 +47,68 @@ for (const panel of document.querySelectorAll(".work-preview")) {
   panel.addEventListener("toggle", syncPreview);
   syncPreview();
 }
+
+const portfolioTabs = document.querySelector(".portfolio-tabs");
+const tabs = [...portfolioTabs.querySelectorAll("[role='tab']")];
+
+function showPortfolioTab(tab) {
+  for (const item of tabs) {
+    const selected = item === tab;
+    item.setAttribute("aria-selected", String(selected));
+    item.tabIndex = selected ? 0 : -1;
+    const panel = document.getElementById(item.getAttribute("aria-controls"));
+    panel.hidden = !selected;
+    if (!selected) {
+      for (const preview of panel.querySelectorAll(".work-preview[open]")) preview.open = false;
+    }
+  }
+}
+
+function syncPortfolioTab() {
+  const tab = tabs.find((item) => "#" + item.getAttribute("aria-controls") === location.hash);
+  if (tab || location.hash === "#karya") showPortfolioTab(tab || tabs[0]);
+}
+
+showPortfolioTab(tabs[0]);
+portfolioTabs.hidden = false;
+document.documentElement.classList.add("has-portfolio-tabs");
+syncPortfolioTab();
+window.addEventListener("hashchange", syncPortfolioTab);
+
+for (const tab of tabs) {
+  tab.addEventListener("click", () => {
+    showPortfolioTab(tab);
+    history.replaceState(null, "", tab === tabs[0] ? "#karya" : "#digital");
+  });
+}
+
+for (const link of document.querySelectorAll('a[href="#digital"], a[href="#karya"]')) {
+  link.addEventListener("click", () => showPortfolioTab(link.hash === "#digital" ? tabs[1] : tabs[0]));
+}
+portfolioTabs.addEventListener("keydown", (event) => {
+  const current = tabs.indexOf(event.target);
+  const directions = { ArrowRight: 1, ArrowLeft: -1 };
+  let next;
+  if (event.key === "Home") next = 0;
+  else if (event.key === "End") next = tabs.length - 1;
+  else if (event.key in directions && current >= 0) next = (current + directions[event.key] + tabs.length) % tabs.length;
+  else return;
+  event.preventDefault();
+  tabs[next].focus();
+  tabs[next].click();
+});
+
+if (window.matchMedia("(pointer: fine)").matches) {
+  hero.addEventListener("pointermove", (event) => {
+    if (reduceMotion.matches) return;
+    const bounds = hero.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width - .5;
+    const y = (event.clientY - bounds.top) / bounds.height - .5;
+    hero.style.setProperty("--portrait-x", Math.round(x * 15) + "px");
+    hero.style.setProperty("--portrait-y", Math.round(y * 9) + "px");
+  });
+  hero.addEventListener("pointerleave", () => {
+    hero.style.removeProperty("--portrait-x");
+    hero.style.removeProperty("--portrait-y");
+  });
+}
