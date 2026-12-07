@@ -141,6 +141,8 @@ h3 { font-size: clamp(1.14rem, 2.1vw, 1.7rem); line-height: 1.15; letter-spacing
 .project-portrait figcaption { font-size: .7rem; color: var(--muted); }
 .project-portrait a { text-underline-offset: .15em; }
 .project-account { align-self: start; margin-top: auto; }
+.project-accounts { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: auto; }
+.project-accounts .project-account { margin-top: 0; }
 
 .site-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem 1.6rem; border-top: 1px solid var(--line); padding-block: 1rem 1.5rem; color: var(--muted); font-size: .88rem; }
 .site-foot strong { color: var(--text); }
