@@ -20,34 +20,6 @@ if ("IntersectionObserver" in window) {
   }
 }
 
-const reelChoice = document.querySelector("#adrian-reel-choice");
-const reelPreview = document.querySelector("#adrian-reel-preview");
-
-if (reelChoice && reelPreview) {
-  reelChoice.closest("label").hidden = false;
-  const updateReel = () => {
-    reelPreview.title = "Preview Reel dr. Adrian Khu: " + reelChoice.selectedOptions[0].text;
-    reelPreview.dataset.src = reelChoice.value;
-    if (reelPreview.closest("details").open) reelPreview.src = reelChoice.value;
-  };
-  reelChoice.addEventListener("change", updateReel);
-  updateReel();
-}
-
-for (const panel of document.querySelectorAll(".work-preview")) {
-  const frame = panel.querySelector("iframe");
-  frame.dataset.src ||= frame.src;
-  const syncPreview = () => {
-    if (panel.open) {
-      if (frame.src !== frame.dataset.src) frame.src = frame.dataset.src;
-    } else {
-      frame.removeAttribute("src");
-    }
-  };
-  panel.addEventListener("toggle", syncPreview);
-  syncPreview();
-}
-
 const portfolioTabs = document.querySelector(".portfolio-tabs");
 const tabs = [...portfolioTabs.querySelectorAll("[role='tab']")];
 
@@ -58,9 +30,6 @@ function showPortfolioTab(tab) {
     item.tabIndex = selected ? 0 : -1;
     const panel = document.getElementById(item.getAttribute("aria-controls"));
     panel.hidden = !selected;
-    if (!selected) {
-      for (const preview of panel.querySelectorAll(".work-preview[open]")) preview.open = false;
-    }
   }
 }
 
