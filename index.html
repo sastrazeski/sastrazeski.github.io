@@ -23,7 +23,7 @@
         <a href="#biodata">Biodata</a>
       </nav>
       <div class="header-actions">
-        <a class="header-contact" href="#kontak" aria-label="Hubungi aku"><img class="ui-icon" src="icons/message-circle.svg" width="18" height="18" alt=""><span class="header-contact-label">Hubungi aku</span></a>
+        <a class="header-contact" href="#kontak" aria-label="Hubungi aku" aria-controls="contact-popover" aria-expanded="false"><img class="ui-icon" src="icons/message-circle.svg" width="18" height="18" alt=""><span class="header-contact-label">Hubungi aku</span></a>
         <button class="theme-control" type="button" aria-label="Aktifkan tema terang" hidden>
           <img class="ui-icon sun-icon" src="icons/sun.svg" width="18" height="18" alt="">
           <img class="ui-icon moon-icon" src="icons/moon.svg" width="18" height="18" alt="">
@@ -48,6 +48,10 @@
           <p class="hero-name"><a href="#biodata" aria-label="Biodata Sastrawan">Sastrawan</a></p>
           <p><a class="profile" href="https://www.instagram.com/rnbcreativeagency/">SPV @rnbcreativeagency</a> · Agensi digital marketing</p>
           <p class="intro">2 tahun di videografi, fotografi, editing video, dan digital marketing.</p>
+          <div class="hero-social" role="group" aria-label="Profil sosial pribadi">
+            <a class="text-link" href="https://www.instagram.com/sstraa06/" aria-label="Instagram @sstraa06"><img class="brand-icon" src="icons/instagram.svg" width="18" height="18" alt="">Instagram</a>
+            <a class="text-link" href="https://www.tiktok.com/@sastrajourney" aria-label="TikTok @sastrajourney"><img class="brand-icon" src="icons/tiktok.svg" width="18" height="18" alt="">TikTok</a>
+          </div>
         </div>
       </div>
     </section>
@@ -159,35 +163,26 @@
         </article>
       </div>
     </section>
-
-    <section id="kontak" class="section wrap contact" aria-labelledby="judul-kontak">
-      <div class="contact-info">
-        <h2 id="judul-kontak" data-slide>Punya proyek?</h2>
-        <div class="contact-options" role="group" aria-label="Kontak dan profil media sosial">
-          <a class="contact-tile" href="https://wa.me/6285270964956" data-slide="1">
-            <img class="brand-icon" src="icons/whatsapp.svg" width="18" height="18" alt="">
-            <span><strong>WhatsApp</strong><small>085270964956</small></span>
-          </a>
-          <a class="contact-tile" href="https://ig.me/m/sstraa06" data-slide="2">
-            <img class="brand-icon" src="icons/instagram.svg" width="18" height="18" alt="">
-            <span><strong>DM Instagram</strong><small>@sstraa06</small></span>
-          </a>
-          <a class="contact-tile" href="https://www.instagram.com/sstraa06/" data-slide="3">
-            <img class="brand-icon" src="icons/instagram.svg" width="18" height="18" alt="">
-            <span><strong>Instagram</strong><small>@sstraa06</small></span>
-          </a>
-          <a class="contact-tile" href="https://www.tiktok.com/@sastrajourney" data-slide="4">
-            <img class="brand-icon" src="icons/tiktok.svg" width="18" height="18" alt="">
-            <span><strong>TikTok</strong><small>@sastrajourney</small></span>
-          </a>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="site-foot wrap">
     <strong>Sastrawan</strong>
     <span>Mahasiswa Informatika semester 5 · Universitas Mikroskil</span>
   </footer>
+  <details class="contact-widget" id="kontak">
+    <summary class="contact-trigger" aria-label="Hubungi aku" aria-controls="contact-popover">
+      <img class="ui-icon" src="icons/message-circle.svg" width="24" height="24" alt="">
+    </summary>
+    <div class="contact-popover" id="contact-popover" role="group" aria-label="Pilihan kontak">
+      <a class="contact-option" href="https://wa.me/6285270964956">
+        <img class="brand-icon" src="icons/whatsapp.svg" width="18" height="18" alt="">
+        <span><strong>WhatsApp</strong><small>085270964956</small></span>
+      </a>
+      <a class="contact-option" href="https://ig.me/m/sstraa06">
+        <img class="brand-icon" src="icons/instagram.svg" width="18" height="18" alt="">
+        <span><strong>DM Instagram</strong><small>@sstraa06</small></span>
+      </a>
+    </div>
+  </details>
 </body>
 </html>

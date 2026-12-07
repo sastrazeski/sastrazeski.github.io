@@ -235,3 +235,32 @@ if ("IntersectionObserver" in window && !reduceMotion.matches && bioConsole) {
   });
   bioObserver.observe(bioConsole);
 }
+
+const contactWidget = document.querySelector(".contact-widget");
+const contactLink = document.querySelector(".header-contact");
+const contactTrigger = contactWidget.querySelector(".contact-trigger");
+
+function openContactFromHash() {
+  if (location.hash === "#kontak") contactWidget.open = true;
+}
+
+contactLink.addEventListener("click", (event) => {
+  event.preventDefault();
+  contactWidget.open = true;
+  contactTrigger.focus({ preventScroll: true });
+});
+contactWidget.addEventListener("toggle", () => {
+  contactLink.setAttribute("aria-expanded", String(contactWidget.open));
+});
+document.addEventListener("click", (event) => {
+  if (contactWidget.open && !contactWidget.contains(event.target) && !contactLink.contains(event.target)) {
+    contactWidget.open = false;
+  }
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape" || !contactWidget.open) return;
+  if (contactWidget.contains(document.activeElement)) contactTrigger.focus({ preventScroll: true });
+  contactWidget.open = false;
+});
+openContactFromHash();
+window.addEventListener("hashchange", openContactFromHash);
