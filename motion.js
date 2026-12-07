@@ -112,3 +112,81 @@ if (window.matchMedia("(pointer: fine)").matches) {
     hero.style.removeProperty("--portrait-y");
   });
 }
+
+const themeToggle = document.querySelector(".theme-control");
+const root = document.documentElement;
+const updateThemeControl = () => {
+  const label = root.dataset.theme === "light" ? "Aktifkan tema gelap" : "Aktifkan tema terang";
+  themeToggle.setAttribute("aria-label", label);
+  themeToggle.title = label;
+};
+
+themeToggle.hidden = false;
+updateThemeControl();
+themeToggle.addEventListener("click", () => {
+  const theme = root.dataset.theme === "light" ? "dark" : "light";
+  root.dataset.theme = theme;
+  try {
+    localStorage.setItem("sastra-theme", theme);
+  } catch {
+    // The selected theme still applies when browser storage is disabled.
+  }
+  updateThemeControl();
+});
+
+const typedWord = document.querySelector(".typed-word");
+const typeControl = document.querySelector(".type-control");
+const phrases = ["konten.", "website.", "aplikasi mobile."];
+let phraseIndex = 0;
+let visibleCharacters = phrases[0].length;
+let deleting = true;
+let paused = false;
+let typingTimer;
+
+function scheduleTyping(delay) {
+  clearTimeout(typingTimer);
+  if (!paused && !reduceMotion.matches && !document.hidden) {
+    typingTimer = setTimeout(typeNextCharacter, delay);
+  }
+}
+
+function typeNextCharacter() {
+  const phrase = phrases[phraseIndex];
+  visibleCharacters += deleting ? -1 : 1;
+  typedWord.textContent = phrase.slice(0, visibleCharacters);
+  if (visibleCharacters === 0) {
+    phraseIndex = (phraseIndex + 1) % phrases.length;
+    deleting = false;
+    scheduleTyping(250);
+  } else if (visibleCharacters === phrase.length) {
+    deleting = true;
+    scheduleTyping(1650);
+  } else {
+    scheduleTyping(deleting ? 55 : 90);
+  }
+}
+
+function prepareTyping() {
+  const reduced = reduceMotion.matches;
+  typeControl.hidden = reduced;
+  hero.classList.toggle("is-typing", !reduced && !paused);
+  typeControl.dataset.paused = String(paused);
+  const label = paused ? "Lanjutkan animasi ketik" : "Jeda animasi ketik";
+  typeControl.title = label;
+  typeControl.setAttribute("aria-label", label);
+  visibleCharacters = phrases[phraseIndex].length;
+  typedWord.textContent = phrases[phraseIndex];
+  deleting = true;
+  scheduleTyping(1650);
+}
+
+typeControl.addEventListener("click", () => {
+  paused = !paused;
+  prepareTyping();
+});
+reduceMotion.addEventListener("change", prepareTyping);
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) clearTimeout(typingTimer);
+  else prepareTyping();
+});
+prepareTyping();
