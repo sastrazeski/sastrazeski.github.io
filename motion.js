@@ -27,8 +27,23 @@ if (reelChoice && reelPreview) {
   reelChoice.closest("label").hidden = false;
   const updateReel = () => {
     reelPreview.title = "Preview Reel dr. Adrian Khu: " + reelChoice.selectedOptions[0].text;
-    if (reelPreview.src !== reelChoice.value) reelPreview.src = reelChoice.value;
+    reelPreview.dataset.src = reelChoice.value;
+    if (reelPreview.closest("details").open) reelPreview.src = reelChoice.value;
   };
   reelChoice.addEventListener("change", updateReel);
   updateReel();
+}
+
+for (const panel of document.querySelectorAll(".work-preview")) {
+  const frame = panel.querySelector("iframe");
+  frame.dataset.src ||= frame.src;
+  const syncPreview = () => {
+    if (panel.open) {
+      if (frame.src !== frame.dataset.src) frame.src = frame.dataset.src;
+    } else {
+      frame.removeAttribute("src");
+    }
+  };
+  panel.addEventListener("toggle", syncPreview);
+  syncPreview();
 }

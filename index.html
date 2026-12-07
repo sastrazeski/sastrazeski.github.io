@@ -26,8 +26,8 @@
         <div class="hero-offer">
           <h1 id="judul">Aku bikin konten,<span>web, dan aplikasi.</span></h1>
           <div class="hero-actions">
-            <a class="primary-action" href="#karya">Lihat karya <span aria-hidden="true">↓</span></a>
-            <a class="secondary-action" href="#layanan">Layanan <span aria-hidden="true">↘</span></a>
+            <a class="sector-action" href="#karya">Konten <span aria-hidden="true">↓</span></a>
+            <a class="sector-action" href="#digital">Web &amp; mobile <span aria-hidden="true">↘</span></a>
           </div>
         </div>
         <div class="hero-profile">
@@ -39,26 +39,8 @@
     </section>
 
     <section id="karya" class="section wrap" aria-labelledby="judul-karya">
-      <h2 id="judul-karya" data-slide>Karya pilihan</h2>
+      <h2 id="judul-karya" data-slide>Karya konten</h2>
       <div class="project-links">
-        <article class="project project-card" data-slide>
-          <div class="project-heading">
-            <p class="project-type">Pengelolaan media sosial</p>
-            <h3>Champion Community Medan</h3>
-            <p class="project-role">Konsep video, shooting, editing, dan pengelolaan akun.</p>
-            <a class="text-link" href="https://www.instagram.com/championcommunity.mdn/">Lihat Instagram <span aria-hidden="true">↗</span></a>
-          </div>
-          <iframe class="project-preview instagram-preview" title="Preview Reel asli Champion Community Medan di Instagram" src="https://www.instagram.com/reel/Dgl1wkKBmDp/embed/" loading="lazy"></iframe>
-        </article>
-        <article class="project project-card" data-slide>
-          <div class="project-heading">
-            <p class="project-type">Video produk</p>
-            <h3>Anti Rempong Houseware</h3>
-            <p class="project-role">Konsep video, shooting, dan editing.</p>
-            <a class="text-link" href="https://www.tiktok.com/@antirempong.houseware/video/7489488477625666834">Tonton di TikTok <span aria-hidden="true">↗</span></a>
-          </div>
-          <iframe class="project-preview tiktok-preview" title="Putar video asli Anti Rempong Houseware dari TikTok" src="https://www.tiktok.com/player/v1/7489488477625666834?autoplay=0&amp;rel=0" loading="lazy" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
-        </article>
         <article class="project project-card reel-project" data-slide>
           <div class="project-heading">
             <p class="project-type">Editing video · Instagram Reels</p>
@@ -72,7 +54,8 @@
             </ol>
             <a class="text-link" href="https://www.instagram.com/dr.adrian_khu/">Lihat profil dr. Adrian <span aria-hidden="true">↗</span></a>
           </div>
-          <div class="reel-viewer">
+          <details class="work-preview reel-viewer" name="work-preview">
+            <summary>Preview 4 Reel</summary>
             <label class="reel-picker" hidden>
               Pilih Reel untuk dipreview
               <select id="adrian-reel-choice" aria-controls="adrian-reel-preview">
@@ -83,26 +66,57 @@
               </select>
             </label>
             <iframe id="adrian-reel-preview" class="project-preview instagram-preview" title="Preview Reel dr. Adrian Khu: Pelayanan pasien di RS Methodist" src="https://www.instagram.com/reel/DgkXV3KpKtt/embed/" loading="lazy"></iframe>
+          </details>
+        </article>
+        <article class="project project-card" data-slide>
+          <div class="project-heading">
+            <p class="project-type">Pengelolaan media sosial</p>
+            <h3>Champion Community Medan</h3>
+            <p class="project-role">Konsep video, shooting, editing, dan pengelolaan akun.</p>
+            <a class="text-link" href="https://www.instagram.com/championcommunity.mdn/">Lihat Instagram <span aria-hidden="true">↗</span></a>
           </div>
+          <details class="work-preview" name="work-preview">
+            <summary>Preview Reel</summary>
+            <iframe class="project-preview instagram-preview" title="Preview Reel asli Champion Community Medan di Instagram" src="https://www.instagram.com/reel/Dgl1wkKBmDp/embed/" loading="lazy"></iframe>
+          </details>
+        </article>
+        <article class="project project-card" data-slide>
+          <div class="project-heading">
+            <p class="project-type">Video produk</p>
+            <h3>Anti Rempong Houseware</h3>
+            <p class="project-role">Konsep video, shooting, dan editing.</p>
+            <a class="text-link" href="https://www.tiktok.com/@antirempong.houseware/video/7489488477625666834">Tonton di TikTok <span aria-hidden="true">↗</span></a>
+          </div>
+          <details class="work-preview" name="work-preview">
+            <summary>Preview TikTok</summary>
+            <iframe class="project-preview tiktok-preview" title="Putar video asli Anti Rempong Houseware dari TikTok" src="https://www.tiktok.com/player/v1/7489488477625666834?autoplay=0&amp;rel=0" loading="lazy" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
+          </details>
         </article>
       </div>
     </section>
 
-    <section id="layanan" class="section wrap split-section" aria-labelledby="judul-layanan">
+    <section id="layanan" class="section wrap service-section" aria-labelledby="judul-layanan">
       <h2 id="judul-layanan" data-slide>Layanan</h2>
-      <div class="services">
-        <article data-slide><h3>Produksi konten</h3><p>Konsep, shooting, fotografi, dan editing video.</p></article>
-        <article data-slide><h3>Media sosial</h3><p>Perencanaan konten dan pengelolaan akun bisnis.</p></article>
-        <article data-slide><h3>Web &amp; mobile</h3><p>Pengembangan website dan aplikasi mobile.</p></article>
+      <div class="service-grid">
+        <article class="service-panel" data-slide>
+          <h3>Produksi konten &amp; media sosial</h3>
+          <p>Konsep, shooting, fotografi, dan editing video. Aku juga bisa bantu rencanakan konten dan kelola akun bisnis.</p>
+          <a class="text-link" href="#karya">Lihat karya konten <span aria-hidden="true">↑</span></a>
+        </article>
+        <article id="digital" class="service-panel" data-slide>
+          <h3>Web &amp; mobile</h3>
+          <p>Pengembangan website dan aplikasi mobile. Portofolio ini salah satu contoh website yang bisa kamu jelajahi.</p>
+          <a class="text-link" href="https://github.com/sastrazeski/sastrazeski.github.io">Repositori portofolio <span aria-hidden="true">↗</span></a>
+        </article>
       </div>
     </section>
 
-    <section id="kontak" class="section wrap split-section contact" aria-labelledby="judul-kontak" data-slide>
+    <section id="kontak" class="section wrap contact" aria-labelledby="judul-kontak" data-slide>
       <h2 id="judul-kontak">Punya proyek?</h2>
       <div>
         <div class="contact-links">
-          <a class="text-link" href="https://wa.me/6285270964956">WhatsApp <span aria-hidden="true">↗</span></a>
-          <a class="text-link" href="https://ig.me/m/sstraa06">DM Instagram <span aria-hidden="true">↗</span></a>
+          <a class="primary-action" href="https://wa.me/6285270964956">WhatsApp <span aria-hidden="true">↗</span></a>
+          <a class="sector-action" href="https://ig.me/m/sstraa06">DM Instagram <span aria-hidden="true">↗</span></a>
         </div>
         <div class="social-links" role="group" aria-label="Profil media sosial Sastra">
           <a class="text-link" href="https://www.instagram.com/sstraa06/">Instagram @sstraa06 <span aria-hidden="true">↗</span></a>
