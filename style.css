@@ -115,27 +115,44 @@ h1 span { display: block; margin-top: .1em; color: #d6ccff; }
 }
 .section { scroll-margin-top: 5.35rem; padding-block: 1.2rem clamp(2.7rem, 6vw, 5.3rem); }
 .section + .section { border-top: 1px solid var(--line); }
-.skill-list {
+.skill-panel {
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  border: 1px solid color-mix(in srgb, var(--text) 44%, transparent);
+  border-radius: var(--panel-radius);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 12%, var(--background)), var(--background));
+}
+.skill-panel h2 {
+  text-transform: uppercase;
+  font-weight: 750;
+  letter-spacing: -.025em;
+}
+.skill-list, .skill-tools {
   display: flex;
   flex-wrap: wrap;
-  gap: .75rem;
-  margin: 1.2rem 0 0;
   padding: 0;
   list-style: none;
 }
-.skill-list li {
-  display: flex;
-  align-items: center;
-  gap: .7rem;
-  padding: .55rem .95rem .55rem .55rem;
-  border: 1px solid var(--line);
-  border-radius: var(--control-radius);
-  background: color-mix(in srgb, var(--accent) 8%, var(--background));
-  font-weight: 650;
+.skill-list {
+  gap: .15rem .55rem;
+  max-inline-size: 52rem;
+  margin: .55rem 0 0;
+  font-size: clamp(.94rem, 1.65vw, 1.22rem);
+  font-weight: 520;
 }
-.skill-list img {
+.skill-list li:not(:last-child)::after {
+  content: "|" / "";
+  margin-inline-start: .55rem;
+  color: var(--muted);
+}
+.skill-tools {
+  gap: clamp(.8rem, 2.4vw, 1.5rem);
+  margin: clamp(1.2rem, 3.2vw, 2rem) 0 0;
+}
+.skill-tools img {
   display: block;
-  padding: .38rem;
+  inline-size: clamp(3rem, 5vw, 3.75rem);
+  block-size: clamp(3rem, 5vw, 3.75rem);
+  padding: .52rem;
   border-radius: 50%;
   background: #fff;
   object-fit: contain;
