@@ -128,17 +128,15 @@ h3 { font-size: clamp(1.14rem, 2.1vw, 1.7rem); line-height: 1.15; letter-spacing
   margin: 0;
   padding: .65rem 1rem;
   border-radius: var(--control-radius);
+  background: #fff;
 }
-.project-logo { background: #fff; }
 .project-logo img { display: block; width: auto; height: auto; max-width: 100%; max-height: 5rem; }
 .project-portrait {
   grid-template-rows: minmax(0, 1fr) auto;
   gap: .25rem;
-  border: 1px solid var(--line);
-  background: var(--background);
 }
 .project-portrait img { display: block; width: auto; height: 100%; max-width: 100%; object-fit: contain; border-radius: .45rem; }
-.project-portrait figcaption { font-size: .7rem; color: var(--muted); }
+.project-portrait figcaption { font-size: .7rem; color: #524b60; }
 .project-portrait a { text-underline-offset: .15em; }
 .project-account { align-self: start; margin-top: auto; }
 .project-accounts { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: auto; }
