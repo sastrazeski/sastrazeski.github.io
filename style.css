@@ -128,6 +128,27 @@ h3 { font-size: clamp(1.14rem, 2.1vw, 1.7rem); line-height: 1.15; letter-spacing
 .project-preview { display: block; width: 100%; border: 0; border-radius: .55rem; }
 .instagram-preview { max-width: 21rem; aspect-ratio: 9 / 17; background: white; }
 .tiktok-preview { max-width: 21rem; aspect-ratio: 9 / 16; background: #070609; }
+
+.reel-project { grid-column: 1 / -1; }
+.reel-list { margin: .65rem 0; padding-inline-start: 1.4rem; color: var(--muted); }
+.reel-list .text-link { margin-top: .35rem; }
+.reel-viewer { width: min(100%, 21rem); }
+.reel-picker { color: var(--muted); font-size: .86rem; }
+.reel-picker select {
+  display: block;
+  width: 100%;
+  margin: .35rem 0 .85rem;
+  padding: .56rem .7rem;
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+  background: #211e30;
+  color: var(--text);
+  font: inherit;
+}
+@media (min-width: 45rem) {
+  .reel-project { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 21rem); align-items: start; }
+}
+
 .split-section { display: grid; grid-template-columns: minmax(8rem, 1fr) 2fr; gap: 1rem 2rem; align-items: baseline; }
 .services article + article { border-top: 1px solid var(--line); padding-top: 1rem; margin-top: 1rem; }
 .contact-links, .social-links { display: flex; flex-wrap: wrap; gap: .7rem 1.7rem; }
