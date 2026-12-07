@@ -13,7 +13,7 @@ if ("IntersectionObserver" in window) {
       entry.target.classList.add("is-in-view");
       observer.unobserve(entry.target);
     }
-  }, { threshold: 0.08 });
+  }, { rootMargin: "0px 0px 36px 0px", threshold: 0.12 });
 
   for (const slide of document.querySelectorAll("[data-slide]")) {
     entrances.observe(slide);

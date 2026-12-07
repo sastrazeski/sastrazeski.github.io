@@ -30,7 +30,7 @@ p, h1, h2, h3 { margin: 0; }
 }
 .site-head a { text-decoration: none; }
 .site-head a:hover { color: var(--accent); }
-.wordmark { grid-column: 2; grid-row: 1; font-weight: 700; letter-spacing: -.04em; }
+.wordmark { grid-column: 2; grid-row: 1; font-size: clamp(1.2rem, 2vw, 1.75rem); font-weight: 750; letter-spacing: -.045em; line-height: 1.15; }
 .wordmark span { color: var(--accent); }
 nav { grid-column: 1; grid-row: 1; display: flex; flex-wrap: wrap; gap: .65rem 1.6rem; font-size: .92rem; }
 .header-contact { grid-column: 3; grid-row: 1; justify-self: end; font-size: .92rem; font-weight: 650; }
@@ -208,7 +208,27 @@ main {
   html { scroll-behavior: smooth; }
   .hero.is-opening .hero-offer, .hero.is-opening .hero-profile { animation: enter .72s var(--ease) both; }
   .hero.is-opening .hero-profile { animation-delay: .12s; }
-  .has-scroll-motion [data-slide].is-in-view { animation: enter .75s var(--ease) both; }
+  .has-scroll-motion [data-slide].is-in-view {
+    animation: scroll-reveal .68s var(--ease) calc(var(--reveal-step, 0) * var(--reveal-interval, 95ms)) both;
+  }
+  [data-slide="1"] { --reveal-step: 1; }
+  [data-slide="2"] { --reveal-step: 2; }
+  [data-slide="3"] { --reveal-step: 3; }
+  [data-slide="4"] { --reveal-step: 4; }
+  .project-card, .service-panel { --reveal-distance: 31px; --reveal-scale: .985; }
+  .contact-links, .social-links { --reveal-distance: 16px; }
+
+  @media (max-width: 44rem) {
+    [data-slide] { --reveal-interval: 55ms; --reveal-distance: 17px; }
+  }
+
+  @keyframes scroll-reveal {
+    from {
+      opacity: .2;
+      transform: translateY(var(--reveal-distance, 23px)) scale(var(--reveal-scale, 1));
+    }
+    to { opacity: 1; transform: none; }
+  }
   [data-slide]:focus-within { animation: none !important; }
   @keyframes enter {
     from { opacity: .38; transform: translateY(27px); }
@@ -313,7 +333,11 @@ main {
 @media (prefers-reduced-motion: no-preference) {
   .hero.is-opening .hero-portrait { animation: portrait-enter 1s var(--ease) both; }
   .hero-portrait { translate: var(--portrait-x, 0px) var(--portrait-y, 0px); transition: translate .32s var(--ease); }
-  .has-portfolio-tabs .portfolio-panel:not([hidden]) { animation: enter .4s var(--ease) both; }
+  .has-portfolio-tabs .portfolio-panel:not([hidden]) { animation: tab-reveal .28s ease-out both; }
+  @keyframes tab-reveal {
+    from { opacity: .7; }
+    to { opacity: 1; }
+  }
   @keyframes portrait-enter {
     from { transform: translateX(13%); opacity: 0; }
     to { transform: none; }
